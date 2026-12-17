@@ -586,4 +586,16 @@ main .ph{--curtain:#fff}
 }
 @media (max-width:860px){.voice-pair cite .c{display:inline}}
 
+/* ---------- 04：準備シートのご案内（本文の下に、細い線で区切って） ---------- */
+.sheet{margin-top:40px;padding-top:32px;border-top:1px solid #cfd0ca}
+.sheet__lead{font-size:15px;line-height:2;letter-spacing:.06em}
+.sheet__link{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:16px 32px;border:1px solid var(--ink,#15181a);font-family:var(--gothic);font-size:14px;letter-spacing:.14em;transition:background .25s,color .25s}
+.sheet__link svg{width:13px;height:13px;flex:none;transition:transform .25s}
+.sheet__link:hover{background:var(--ink,#15181a);color:#fff}
+.sheet__link:hover svg{transform:translate(2px,-2px)}
+@media (max-width:860px){
+  .sheet{margin-top:32px;padding-top:28px}
+  .sheet__link{width:100%;justify-content:center;gap:10px;padding:16px 12px}
+}
+
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
