@@ -571,4 +571,19 @@ main .ph{--curtain:#fff}
 /* 中くらいの画面では、長い Construction が列からはみ出さないように英字を小さく */
 @media (min-width:861px){.idea__en{font-size:min(52px,4.4vw)}}
 
+/* ---------- 04：お客様の声の一覧ページへ（別ページに飛ぶと分かる矢印と、サイト名つき） ---------- */
+.voice-more{margin-top:96px;text-align:center}
+.voice-more__lead{font-family:var(--mincho);font-size:20px;line-height:2;letter-spacing:.1em}
+.voice-more__link{display:inline-flex;align-items:center;gap:14px;margin-top:28px;padding:20px 40px;border:1px solid var(--ink,#15181a);font-family:var(--gothic);font-size:15px;letter-spacing:.14em;transition:background .25s,color .25s}
+.voice-more__link small{font-family:var(--latin);font-size:13px;letter-spacing:.08em;opacity:.6}
+.voice-more__link svg{width:13px;height:13px;flex:none;transition:transform .25s}
+.voice-more__link:hover{background:var(--ink,#15181a);color:#fff}
+.voice-more__link:hover svg{transform:translate(2px,-2px)}
+@media (max-width:860px){
+  .voice-more{margin-top:64px}
+  .voice-more__lead{font-size:17px}
+  .voice-more__link{width:100%;max-width:420px;justify-content:center;gap:10px;padding:18px 12px;font-size:14px}
+}
+@media (max-width:860px){.voice-pair cite .c{display:inline}}
+
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
