@@ -598,4 +598,45 @@ main .ph{--curtain:#fff}
   .sheet__link{width:100%;justify-content:center;gap:10px;padding:16px 12px}
 }
 
+/* ---------- 07：M様邸の物語（紹介 → 5つの場面 → お気に入りの場所 → ひと言） ---------- */
+.story-intro{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);column-gap:64px;align-items:center;max-width:1000px;margin:56px auto 0}
+.story-intro .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.story-intro .eyebrow{margin-top:0}
+.story-intro h3{margin-top:20px;font-family:var(--mincho);font-weight:500;font-size:30px;letter-spacing:.12em}
+.story-intro__voice{margin-top:24px;font-family:var(--mincho);font-size:18px;line-height:2.1;letter-spacing:.06em}
+.story-intro__text{margin-top:20px;font-size:15px;line-height:1.9;color:var(--mute)}
+.story .timeline{max-width:1000px;margin:104px auto 0}
+.story .timeline li:nth-child(even)>div{text-align:left;padding-left:40px}
+.story .timeline li>div p.q{margin-top:18px;font-family:var(--mincho);font-size:17px;line-height:2;letter-spacing:.06em;color:var(--ink,#15181a)}
+.favorite__ttl{margin-top:136px;text-align:center;font-family:var(--mincho);font-weight:500;font-size:22px;letter-spacing:.14em}
+.favorite{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,56fr);justify-content:space-between;column-gap:36px;align-items:start;max-width:1000px;margin:56px auto 0}
+.favorite article:nth-child(2){margin-top:84px}
+.favorite .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 70%}
+.favorite article:nth-child(2) .ph img{aspect-ratio:3/2;object-position:50% 50%}
+.favorite h4{margin-top:24px;font-family:var(--mincho);font-weight:500;font-size:19px;letter-spacing:.1em}
+.favorite p{margin-top:12px;font-size:15px;line-height:1.9;color:var(--mute)}
+.story-end{margin-top:120px;text-align:center}
+.story-end::before{content:"";display:block;width:1px;height:56px;margin:0 auto 48px;background:#b9b3a4}
+.story-end__word{font-family:var(--mincho);font-size:32px;line-height:1.8;letter-spacing:.1em}
+.story-end__note{margin-top:16px;font-size:13px;color:var(--mute)}
+.story-end__link{display:inline-flex;align-items:center;gap:14px;margin-top:56px;padding:18px 36px;border:1px solid var(--ink,#15181a);font-family:var(--gothic);font-size:14px;letter-spacing:.14em;transition:background .25s,color .25s}
+.story-end__link svg{width:13px;height:13px;flex:none;transition:transform .25s}
+.story-end__link:hover{background:var(--ink,#15181a);color:#fff}
+.story-end__link:hover svg{transform:translate(2px,-2px)}
+@media (max-width:860px){
+  .story-intro{grid-template-columns:1fr;row-gap:28px;max-width:520px;margin-top:36px}
+  .story-intro h3{font-size:24px}
+  .story-intro__voice{font-size:16px}
+  .story .timeline{margin-top:64px}
+  .story .timeline li:nth-child(even)>div{padding-left:0}
+  .story .timeline li>div p.q{margin-top:10px;font-size:16px}
+  .favorite__ttl{margin-top:88px;font-size:19px}
+  .favorite{grid-template-columns:1fr;row-gap:44px;max-width:520px;margin-top:32px}
+  .favorite article:nth-child(2){margin-top:0}
+  .story-end{margin-top:80px}
+  .story-end__word{font-size:24px}
+  .story-end__link{width:100%;max-width:420px;justify-content:center;gap:10px;padding:16px 12px}
+}
+.story .timeline li:first-child .ph img{object-position:50% 70%}
+
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
