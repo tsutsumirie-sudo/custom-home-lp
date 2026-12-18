@@ -55,7 +55,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 /* 章番号：DIN 2014 Demi（160pt・字間20）をアウトライン化したSVG。PC基準の高さは113px */
 .sec__num{position:absolute;left:max(16px,calc(50% - 656px));margin-top:8px;line-height:0;color:var(--num);pointer-events:none;user-select:none}
 .sec__num svg{display:block;height:clamp(54px,7.85vw,113.3px);width:auto;fill:currentColor}
-.ttl{font-weight:700;font-size:clamp(25px,3.47vw,50px);line-height:1.65;letter-spacing:.1em}
+.ttl{font-weight:700;font-size:calc(clamp(25px,3.47vw,50px) * 1.2);line-height:1.65;letter-spacing:.1em}
 
 /* 01 */
 .manifesto{padding:148px 24px 240px;color:#fff;background:linear-gradient(rgba(0,0,0,.52),rgba(0,0,0,.52)),url(../img/manifesto-bg.jpg) center/cover no-repeat #222}
@@ -78,7 +78,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .idea h3+p{font-size:16px;line-height:31px;margin-top:20px}
 
 /* 03 */
-.land .ttl{font-size:clamp(24px,3.2vw,48px);letter-spacing:.08em}
+.land .ttl{font-size:calc(clamp(24px,3.2vw,48px) * 1.2);letter-spacing:.08em}
 .land{padding:60px 24px 160px}
 .land .sec__num{top:-40px}
 .land__inner{position:relative;max-width:1148px;margin:0 auto;padding-left:190px}
@@ -163,7 +163,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .dialogue .sec__num{top:calc(clamp(300px,42vw,620px) + 56px);color:#d9dad5}
 .dialogue .container{padding-top:230px}
 .dialogue__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:64px;align-items:start}
-.dialogue .ttl{font-size:clamp(25px,2.9vw,42px)}
+.dialogue .ttl{font-size:calc(clamp(25px,2.9vw,42px) * 1.2)}
 .hearing{margin-top:96px}
 .hearing dl{margin-top:16px;border-top:1px solid var(--ink)}
 .hearing dl>div{display:grid;grid-template-columns:90px 320px 1fr;align-items:baseline;padding:24px 8px;border-bottom:1px solid #cfd0ca;counter-increment:hear}
@@ -180,7 +180,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .design{padding:200px 0 160px}
 .design .sec__num{top:56px}
 .design__intro{max-width:760px;margin:0 auto;padding:0 24px;text-align:center}
-.design__intro .ttl{font-size:clamp(23px,2.9vw,42px);margin-bottom:40px}
+.design__intro .ttl{font-size:calc(clamp(23px,2.9vw,42px) * 1.2);margin-bottom:40px}
 .design__intro p+p{margin-top:24px}
 .design__intro p{font-size:16px;line-height:34px}
 .design__intro .award{display:inline-block;margin-top:40px;padding:4px 24px;border:1px solid var(--accent);color:var(--accent);font-size:13px;letter-spacing:.16em;line-height:32px}
@@ -246,7 +246,7 @@ html:has(.lightbox[open]){overflow:hidden}
 .quality .sec__num{top:56px;color:rgba(255,255,255,.14)}
 .quality__top{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
 .quality__text{align-content:start;justify-self:end;width:100%;max-width:582px;padding:210px 56px 90px 24px}
-.quality__text .ttl{font-size:clamp(25px,2.9vw,42px);margin-bottom:12px}
+.quality__text .ttl{font-size:calc(clamp(25px,2.9vw,42px) * 1.2);margin-bottom:12px}
 .quality__photo img{position:absolute;inset:0;height:100%}
 .quality__photo{min-height:520px}
 .figures{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #50565a;margin:80px 24px 0}
@@ -279,7 +279,7 @@ html:has(.lightbox[open]){overflow:hidden}
 /* 07 */
 .story{padding:210px 24px 160px}
 .story .sec__num{top:56px}
-.story .ttl{font-size:clamp(24px,2.9vw,42px)}
+.story .ttl{font-size:calc(clamp(24px,2.9vw,42px) * 1.2)}
 .story .eyebrow{margin-top:40px}
 .timeline{position:relative;margin-top:64px;counter-reset:tl;display:grid;gap:56px}
 .timeline::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:#c9cac5}
@@ -300,7 +300,7 @@ html:has(.lightbox[open]){overflow:hidden}
 .people{background:#e9e9e4;padding:210px 24px 150px}
 .people .sec__num{top:56px;color:#d0d1ca}
 .people__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:56px;align-items:start}
-.people .ttl{font-size:clamp(24px,2.9vw,42px)}
+.people .ttl{font-size:calc(clamp(24px,2.9vw,42px) * 1.2)}
 .crafts{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:96px;padding-bottom:80px;align-items:start}
 .craft:nth-child(2){transform-origin:top;margin-top:80px}
 .craft:nth-child(3){margin-top:160px;margin-bottom:-80px}
@@ -314,7 +314,7 @@ html:has(.lightbox[open]){overflow:hidden}
 .continuity{padding:230px 24px 170px;text-align:center}
 .continuity .sec__num{top:56px}
 .continuity__inner{max-width:680px;margin:0 auto}
-.continuity .ttl{font-size:clamp(23px,2.9vw,42px);margin-bottom:44px}
+.continuity .ttl{font-size:calc(clamp(23px,2.9vw,42px) * 1.2);margin-bottom:44px}
 .continuity__inner p{font-size:16px;line-height:34px}
 .continuity__inner p+p{margin-top:24px}
 .places{position:relative;max-width:1000px;margin:100px auto 0;display:grid;grid-template-columns:repeat(4,1fr);font-family:var(--latin);font-size:clamp(14px,1.8vw,24px);letter-spacing:.24em}
@@ -326,7 +326,7 @@ html:has(.lightbox[open]){overflow:hidden}
 .closing{padding:220px 24px 150px;text-align:center;color:#fff;background:linear-gradient(rgba(0,0,0,.46),rgba(0,0,0,.62)),var(--bg) center/cover no-repeat #1c2128}
 .closing .sec__num{top:56px;color:rgba(255,255,255,.3)}
 .closing__inner{position:relative}
-.closing .ttl{font-size:clamp(25px,3.47vw,50px)}
+.closing .ttl{font-size:calc(clamp(25px,3.47vw,50px) * 1.2)}
 .closing__lead{margin-top:36px;font-size:16px;line-height:34px}
 .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin-top:56px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-width:340px;padding:22px 28px;border:1px solid #fff;font-size:15px;letter-spacing:.12em;transition:background .25s,color .25s}
@@ -427,7 +427,7 @@ main,.footer{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 main p,main li,main dd{text-wrap:pretty}
 
 @media (max-width:860px){
-  .closing .ttl{font-size:23px;letter-spacing:.08em}
+  .closing .ttl{font-size:calc(23px * 1.2);letter-spacing:.08em}
 }
 
 /* ===== 動き（niwahouzing.com を参考） ===== */
@@ -521,7 +521,7 @@ main .ph{--curtain:#fff}
 
 /* ---------- お客様の写真：高さをそろえて横に流す ---------- */
 .owners{padding:0 0 130px;text-align:center}
-.owners .ttl{font-size:clamp(23px,2.4vw,34px);margin:0 24px 56px}
+.owners .ttl{font-size:calc(clamp(23px,2.4vw,34px) * 1.2);margin:0 24px 56px}
 .roll-strip{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;user-select:none;-webkit-user-select:none}
 .roll-strip::-webkit-scrollbar{display:none}
 .roll-strip__set{display:flex;flex:none;gap:10px;padding-right:10px}
