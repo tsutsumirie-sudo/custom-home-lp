@@ -447,12 +447,20 @@ main p,main li,main dd{text-wrap:pretty}
   .header__nav a:hover::after,.header__nav a:focus-visible::after{scale:1 1;transform-origin:left}
 }
 
-/* FV：右から切り替わる写真＋ゆっくり拡大 */
-.is-ready .fv__slide.is-active,
-.is-ready .fv__slide.is-prev{animation:slide-zoom 8.4s linear both;will-change:scale}
+/* FV：横にスライドして切り替わる。写真は枠の半分の速さで動き、切り替わる時に少しだけ左へ流れる */
+.fv__slide{overflow:hidden}
+.is-ready .fv__slide.is-active img,
+.is-ready .fv__slide.is-prev img{animation:slide-zoom 8.4s linear both;will-change:scale,translate}
+.is-ready .fv__slide.is-prev{animation:win-out 1.16s ease both}
+.is-ready .fv__slide.is-prev img{animation:par-out 1.16s ease both,slide-zoom 8.4s linear both}
 .is-ready .fv__slide.is-prev ~ .fv__slide.is-active,
-.is-ready .fv__slide.is-active:has(~ .fv__slide.is-prev){animation:slide-in 1.16s var(--ease-wipe) both,slide-zoom 8.4s linear both}
-@keyframes slide-in{from{clip-path:inset(0 0 0 100%);translate:6% 0}to{clip-path:inset(0 0 0 0);translate:0 0}}
+.is-ready .fv__slide.is-active:has(~ .fv__slide.is-prev){animation:win-in 1.16s ease both}
+.is-ready .fv__slide.is-prev ~ .fv__slide.is-active img,
+.is-ready .fv__slide.is-active:has(~ .fv__slide.is-prev) img{animation:par-in 1.16s ease both,slide-zoom 8.4s linear both}
+@keyframes win-in{from{translate:100% 0}to{translate:0 0}}
+@keyframes win-out{from{translate:0 0}to{translate:-100% 0}}
+@keyframes par-in{from{translate:-50% 0}to{translate:0 0}}
+@keyframes par-out{from{translate:0 0}to{translate:50% 0}}
 @keyframes slide-zoom{from{scale:1}to{scale:1.05}}
 .fv__dots button{position:relative}
 .fv__dots button.is-active{opacity:1;background-image:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35))}
