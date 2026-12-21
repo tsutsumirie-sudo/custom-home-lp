@@ -664,5 +664,6 @@ main .ph{--curtain:#fff}
   .voice-slider{margin-top:64px}
   .vcard p{font-size:14px}
 }
+@media (max-width:767px){.voice__photo{min-width:100%}}
 
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
