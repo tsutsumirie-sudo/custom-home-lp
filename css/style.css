@@ -676,5 +676,10 @@ main .ph{--curtain:#fff}
 
 .craft q.q-sm{font-size:clamp(14px,1.2vw,18px);letter-spacing:.1em}
 .craft q.q-plain{quotes:none}
+/* PCのみ：大工さん同士の隙間を1.2倍、写真はわずかに細く（高さと全体の広がりは据え置き） */
+@media (min-width:861px){
+  .crafts{gap:48px}
+  .craft .ph img{aspect-ratio:3/5.14}
+}
 
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
