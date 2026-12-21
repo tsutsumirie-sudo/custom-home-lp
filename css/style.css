@@ -845,4 +845,12 @@ main .ph{--curtain:#fff}
 }
 .ph.hearing__photo{overflow:visible}
 
+/* FV右下の写真の進行バーは非表示 */
+.fv__dots{display:none}
+/* 04：数字の丸は白べたなし・細い罫線の丸（背景色は点線を隠すために地色と同じ） */
+.hearing dl>div::before{background:var(--sub,#f3f3f0);border:1px solid #b9b3a4}
+/* 準備シートを請求する：白べたに罫線の枠 */
+.sheet__link{background:#fff}
+.sheet__link:hover{background:var(--ink,#15181a);color:#fff}
+
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
