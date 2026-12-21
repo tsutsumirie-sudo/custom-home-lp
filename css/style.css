@@ -805,4 +805,44 @@ main .ph{--curtain:#fff}
 .iv-others__name{line-height:1.3}
 .iv-others__t{margin-top:8px;line-height:1.45;text-align:center}
 
+/* ===== 数字の丸をつなぐ線：小さい点線（04・07） ===== */
+.timeline::before{background:repeating-linear-gradient(to bottom,#9b9e99 0 1.2px,transparent 1.2px 4px)}
+
+/* 04：ヒアリング項目。罫線を消し、丸を点線でつなぎ、先頭と末尾の丸を写真の上下に合わせる */
+.hearing dl{--c:64px;--rh:var(--c);display:flex;flex-direction:column;justify-content:space-between;border-top:0}
+.js .hearing dl.line::after{display:none}
+.hearing dl::before{content:"";position:absolute;left:calc(var(--c) / 2);top:calc(var(--rh) / 2);bottom:calc(var(--rh) / 2);width:1px;background:repeating-linear-gradient(to bottom,#9b9e99 0 1.2px,transparent 1.2px 4px);z-index:0}
+.hearing dl>div,.hearing__body dl>div{position:relative;z-index:1;display:grid;grid-template-columns:var(--c) 150px minmax(0,1fr);column-gap:26px;align-items:center;min-height:var(--rh);padding:0;border-bottom:0}
+.hearing dl>div::before{width:var(--c);height:var(--c);margin-left:0}
+.hearing__body{align-items:stretch;padding-bottom:36px}
+.hearing__photo{position:relative}
+.hearing__photo figcaption{position:absolute;left:0;top:100%}
+.hearing__body dl{margin-top:0}
+
+/* タブレット：写真の横に数字の項目を並べたまま（写真は細めに） */
+@media (min-width:561px) and (max-width:860px){
+  .hearing__body{grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:32px;margin-top:16px;align-items:stretch}
+  .hearing__photo{max-width:none}
+  .hearing dl{--c:52px}
+  .hearing dl>div,.hearing__body dl>div{grid-template-columns:var(--c) 112px minmax(0,1fr);column-gap:18px;padding:0}
+  .hearing dl>div::before{width:var(--c);height:var(--c);margin-left:0;font-size:17px;box-shadow:none}
+  .hearing dt{font-size:18px}
+  .hearing dd{font-size:14px}
+}
+/* スマホ：写真が上、項目が下 */
+@media (max-width:560px){
+  .hearing__body{grid-template-columns:1fr;gap:28px;padding-bottom:0}
+  .hearing__photo{max-width:none;margin-bottom:36px}
+  .hearing dl{--c:44px;--rh:64px;justify-content:flex-start;gap:22px}
+  .hearing dl>div,.hearing__body dl>div{grid-template-columns:var(--c) minmax(0,1fr);column-gap:18px;row-gap:2px}
+  .hearing dl>div::before{grid-row:span 2;margin-left:0;font-size:16px}
+}
+/* 04：写真下のキャプションが切れないように / タブレットの項目名を折り返さない */
+.hearing__photo{overflow:visible}
+@media (min-width:561px) and (max-width:860px){
+  .hearing dl>div,.hearing__body dl>div{grid-template-columns:var(--c) 132px minmax(0,1fr);column-gap:16px}
+  .hearing dt{white-space:nowrap}
+}
+.ph.hearing__photo{overflow:visible}
+
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
