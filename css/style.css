@@ -681,5 +681,17 @@ main .ph{--curtain:#fff}
   .crafts{gap:48px}
   .craft .ph img{aspect-ratio:3/5.14}
 }
+/* 04：ヒアリング項目の左にハウジングアドバイザーの写真 */
+.hearing__body{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:56px;align-items:start;margin-top:16px}
+.hearing__body dl{margin-top:0}
+.hearing__body dl>div{grid-template-columns:56px 150px minmax(0,1fr)}
+.hearing__photo{margin:0}
+.hearing__photo img{aspect-ratio:4/5;object-position:46% 50%}
+.hearing__photo figcaption{margin-top:12px;font-size:12px;letter-spacing:.1em;color:var(--mute)}
+@media (max-width:860px){
+  .hearing__body{grid-template-columns:1fr;gap:28px;margin-top:12px}
+  .hearing__body dl>div{grid-template-columns:48px 1fr}
+  .hearing__photo{max-width:460px}
+}
 
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
