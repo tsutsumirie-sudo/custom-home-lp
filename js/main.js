@@ -7,7 +7,7 @@ const $$ = (selector) => [...document.querySelectorAll(selector)];
 // ---------- FVスライド（4秒ごと。右から切り替わり、表示中はゆっくり拡大） ----------
 const slides = $$('.fv__slide');
 const dots = $$('.fv__dots button');
-const INTERVAL = 2200;
+const INTERVAL = 4200;
 let current = 0;
 let timer;
 

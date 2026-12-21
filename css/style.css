@@ -449,14 +449,14 @@ main p,main li,main dd{text-wrap:pretty}
 
 /* FV：右から切り替わる写真＋ゆっくり拡大 */
 .is-ready .fv__slide.is-active,
-.is-ready .fv__slide.is-prev{animation:slide-zoom 4.4s linear both;will-change:scale}
+.is-ready .fv__slide.is-prev{animation:slide-zoom 8.4s linear both;will-change:scale}
 .is-ready .fv__slide.is-prev ~ .fv__slide.is-active,
-.is-ready .fv__slide.is-active:has(~ .fv__slide.is-prev){animation:slide-in .62s var(--ease-wipe) both,slide-zoom 4.4s linear both}
+.is-ready .fv__slide.is-active:has(~ .fv__slide.is-prev){animation:slide-in 1.16s var(--ease-wipe) both,slide-zoom 8.4s linear both}
 @keyframes slide-in{from{clip-path:inset(0 0 0 100%);translate:6% 0}to{clip-path:inset(0 0 0 0);translate:0 0}}
 @keyframes slide-zoom{from{scale:1}to{scale:1.05}}
 .fv__dots button{position:relative}
 .fv__dots button.is-active{opacity:1;background-image:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35))}
-.is-ready .fv__dots button.is-active::after{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:#fff;transform-origin:left;animation:progress 2.2s linear both}
+.is-ready .fv__dots button.is-active::after{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:#fff;transform-origin:left;animation:progress 4.2s linear both}
 @keyframes progress{from{scale:0 1}to{scale:1 1}}
 .fv__copy{animation:copy-in 1.8s var(--ease-out) .2s both}
 html:not(.is-ready) .fv__copy{animation:none;opacity:0}
