@@ -98,7 +98,7 @@ function setupReveal() {
 
   // 本文：下からふわっと
   add('.manifesto__text p, .prose p, .places li, .hearing dl > div, .figures li', 'fade', 0.12);
-  add('.sec__num, .idea__body h3, .idea__body h3 + p, .land__text p, .case__label, .quality__lead > p, .quality__lead h3, .features article, .quality__more, .case h3, .case li > p, .hearing .eyebrow, .voice cite, .voice-pair blockquote, .design__intro p, .zig__text p, .figures__note, .story .eyebrow, .timeline li > div p, .subworks article > p, .craft q, .craft > p, .continuity__inner > p, .closing__lead, .cta, .tel', 'fade');
+  add('.sec__num, .idea__body h3, .idea__body h3 + p, .land__text p, .case__label, .quality__lead > p, .quality__lead h3, .features article, .quality__more, .case h3, .case li > p, .hearing .eyebrow, .voice cite, .voice__label, .voice-slider, .design__intro p, .zig__text p, .figures__note, .story .eyebrow, .timeline li > div p, .subworks article > p, .craft q, .craft > p, .continuity__inner > p, .closing__lead, .cta, .tel', 'fade');
 
   // 線：左から（縦線は上から）引かれる
   add('.timeline, .places, .figures, .hearing dl', 'line');
@@ -367,5 +367,57 @@ function start() {
   play();
   if (motion) setupReveal();
 }
+
+// ---------- 04：お客様の声を、自動でゆっくり流す ----------
+(function voiceSlider() {
+  const box = document.querySelector('.voice-slider');
+  const track = box && box.querySelector('.voice-slider__track');
+  if (!track) return;
+  const cards = Array.from(track.children);
+  const total = cards.length;
+  const per = () => (window.innerWidth <= 560 ? 1 : window.innerWidth <= 860 ? 2 : window.innerWidth < 1100 ? 3 : 4);
+  let n = per();
+  let i = 0;
+  let timer = null;
+  const gap = () => parseFloat(getComputedStyle(track).columnGap) || 16;
+  const setup = () => {
+    n = per();
+    box.style.setProperty('--vn', n);
+    track.querySelectorAll('[data-clone]').forEach((c) => c.remove());
+    cards.slice(0, n).forEach((c) => {
+      const k = c.cloneNode(true);
+      k.setAttribute('data-clone', '');
+      k.setAttribute('aria-hidden', 'true');
+      track.append(k);
+    });
+    i = 0;
+    track.classList.add('is-jump');
+    track.style.transform = 'translateX(0)';
+  };
+  const go = () => {
+    i += 1;
+    const step = cards[0].getBoundingClientRect().width + gap();
+    track.classList.remove('is-jump');
+    track.style.transform = `translateX(${-i * step}px)`;
+  };
+  track.addEventListener('transitionend', () => {
+    if (i >= total) {
+      i = 0;
+      track.classList.add('is-jump');
+      track.style.transform = 'translateX(0)';
+    }
+  });
+  const start = () => { if (!timer && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(go, 4200); };
+  const stop = () => { clearInterval(timer); timer = null; };
+  setup();
+  box.addEventListener('mouseenter', stop);
+  box.addEventListener('mouseleave', start);
+  box.addEventListener('focusin', stop);
+  box.addEventListener('focusout', start);
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+  let rw = window.innerWidth;
+  window.addEventListener('resize', () => { if (window.innerWidth !== rw) { rw = window.innerWidth; setup(); } });
+  start();
+})();
 
 start();

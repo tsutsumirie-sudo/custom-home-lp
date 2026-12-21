@@ -644,4 +644,25 @@ main .ph{--curtain:#fff}
 .case__big{font-size:24px;letter-spacing:.14em}
 @media (max-width:860px){.case__label{font-size:12px;letter-spacing:.2em}.case__big{font-size:17px;letter-spacing:.08em}}
 
+/* ---------- 04：CUSTOMER VOICE（メインの声は固定／その下の声は自動スライド） ---------- */
+.voice-block{width:fit-content;max-width:100%;margin:130px auto 0}
+.voice-block .voice{margin-top:0}
+.voice__label{font-size:24px;letter-spacing:.14em;color:var(--mute);margin-bottom:40px}
+.voice__photo{width:0;min-width:100%;margin:0 0 44px}
+.voice__photo img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 60%}
+.voice-slider{width:0;min-width:100%;margin-top:88px;overflow:hidden}
+.voice-slider__track{display:flex;gap:var(--vgap,16px);transition:transform .9s cubic-bezier(.5,0,.2,1);will-change:transform}
+.voice-slider__track.is-jump{transition:none}
+.vcard{flex:0 0 calc((100% - var(--vgap,16px) * (var(--vn,3) - 1)) / var(--vn,3));min-width:0;display:flex;flex-direction:column}
+.vcard img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.vcard p{margin-top:16px;font-family:var(--mincho);font-size:13px;line-height:1.95;letter-spacing:.04em;text-align:left;line-break:strict;word-break:normal;overflow-wrap:break-word}
+.vcard cite{display:block;margin-top:auto;padding-top:14px;font-style:normal;font-size:11px;line-height:1.7;color:var(--mute);text-align:left}
+@media (max-width:860px){
+  .voice-block{margin-top:80px}
+  .voice__label{font-size:17px;margin-bottom:28px}
+  .voice__photo{margin-bottom:32px}
+  .voice-slider{margin-top:64px}
+  .vcard p{font-size:14px}
+}
+
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
