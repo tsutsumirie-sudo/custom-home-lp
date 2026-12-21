@@ -769,5 +769,31 @@ main .ph{--curtain:#fff}
 .craft__more:hover{opacity:.6}
 .craft .ph a{display:block}
 .iv-sec p,.iv-lead,.iv-profile,.iv-h2,.iv-head h1,.iv-sub{word-break:normal;line-break:strict;overflow-wrap:break-word}
+/* ===== インタビューページ：修正（書体・幅・罫線・縦写真の横組み） ===== */
+.iv-eyebrow{font-family:var(--gothic);color:#4d6a8c;letter-spacing:.22em}
+.iv-eyebrow a{border-bottom-color:#a9bbcf}
+.iv-head h1{font-weight:700}
+.iv-sec{margin-top:76px;padding-top:0;border-top:0}
+.iv-sec h2,.iv-sec .iv-sec__text h2{display:block;font-family:var(--gothic);font-weight:700;font-size:clamp(19px,1.9vw,24px);line-height:1.75;letter-spacing:.05em}
+/* 写真と文章の左右幅を揃える（本文・写真・メイン写真すべて同じ幅） */
+.iv-head{max-width:928px}
+.iv-hero,.iv-intro,.iv-body{max-width:928px}
+.iv-photo{margin-top:76px}
+.iv-photo--wide{position:static;left:auto;width:auto;transform:none}
+.iv-photo--wide.iv-fade{transform:translateY(18px)}
+.iv-photo--wide.iv-fade.is-in{transform:none}
+/* 縦写真は本文の横に */
+.iv-sec--side{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:48px;align-items:start}
+.iv-sidephoto img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.iv-sec--side .iv-sec__text h2+p{margin-top:1.8em}
+@media (max-width:860px){
+  .iv-hero{padding:0 20px}
+  .iv-photo--wide{width:auto}
+  .iv-photo--wide img{aspect-ratio:3/2}
+  .iv-sec{margin-top:56px}
+  .iv-photo{margin-top:56px}
+  .iv-sec--side{grid-template-columns:1fr;gap:28px}
+  .iv-sidephoto{max-width:360px}
+}
 
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
