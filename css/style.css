@@ -638,5 +638,7 @@ main .ph{--curtain:#fff}
   .story-end__link{width:100%;max-width:420px;justify-content:center;gap:10px;padding:16px 12px}
 }
 .story .timeline li:first-child .ph img{object-position:50% 70%}
+.case__label{font-size:24px;letter-spacing:.14em;line-height:1.6}
+@media (max-width:860px){.case__label{font-size:17px;letter-spacing:.08em}}
 
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
