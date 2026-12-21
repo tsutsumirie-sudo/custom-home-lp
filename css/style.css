@@ -764,7 +764,7 @@ main .ph{--curtain:#fff}
   .iv-back{width:100%;margin-top:48px}
 }
 /* 08：各カードからインタビューページへ */
-.craft__more{grid-column:1;display:inline-flex;align-items:center;gap:10px;margin-top:2px;font-family:var(--gothic);font-size:12px;letter-spacing:.14em;color:var(--ink);border-bottom:1px solid #b9b3a4;justify-self:start;padding-bottom:3px;transition:opacity .25s}
+.craft__more{grid-column:1;display:inline-flex;align-items:center;gap:10px;margin-top:2px;font-family:var(--gothic);font-size:12px;letter-spacing:.14em;color:var(--ink);border-bottom:1px solid #b9b3a4;justify-self:start;padding-bottom:1.25px;transition:opacity .25s}
 .craft__more svg{width:11px;height:11px;flex:none}
 .craft__more:hover{opacity:.6}
 .craft .ph a{display:block}
@@ -795,5 +795,10 @@ main .ph{--curtain:#fff}
   .iv-sec--side{grid-template-columns:1fr;gap:28px}
   .iv-sidephoto{max-width:360px}
 }
+.iv-point--lg strong{font-size:16.5px}
+
+/* 08カード：名前・大工歴はスミ、「インタビューを読む」はグレー */
+.craft>p{color:var(--ink)}
+.craft__more{color:var(--mute)}
 
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
