@@ -705,4 +705,69 @@ main .ph{--curtain:#fff}
   .hearing dl>div,.hearing__body dl>div{grid-template-columns:62px 1fr}
 }
 
+/* ===== 大工インタビューページ（carpenter-*.html） ===== */
+.iv{padding-top:var(--header)}
+.iv-head{max-width:900px;margin:0 auto;padding:104px 24px 48px;text-align:center}
+.iv-eyebrow{font-size:12px;letter-spacing:.2em;color:var(--mute)}
+.iv-eyebrow a{border-bottom:1px solid #c9cac5}
+.iv-head h1{margin-top:28px;font-family:var(--gothic);font-weight:500;font-size:clamp(25px,3.1vw,40px);line-height:1.6;letter-spacing:.06em}
+.iv-sub{margin-top:22px;font-size:15px;letter-spacing:.1em;color:var(--mute)}
+.iv-hero{max-width:1000px;margin:0 auto;padding:0 24px}
+.iv-hero img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.iv-intro{max-width:760px;margin:64px auto 0;padding:0 24px}
+.iv-lead{font-size:16px;line-height:2.1;letter-spacing:.06em}
+.iv-profile{margin-top:36px;border-top:1px solid var(--ink)}
+.iv-profile>div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 4px;border-bottom:1px solid #cfd0ca;font-size:14px;line-height:1.8}
+.iv-profile dt{color:var(--mute);letter-spacing:.1em}
+.iv-body{max-width:760px;margin:40px auto 0;padding:0 24px}
+.iv-sec{margin-top:80px;padding-top:30px;border-top:1px solid #cfd0ca}
+.iv-sec h2{display:flex;gap:20px;align-items:baseline}
+.iv-no{flex:none;font-family:var(--latin);font-size:16px;letter-spacing:.1em;color:var(--accent)}
+.iv-h2{font-family:var(--gothic);font-weight:500;font-size:clamp(19px,1.9vw,24px);line-height:1.75;letter-spacing:.05em}
+.iv-sec p{margin-top:1.5em;font-size:16px;line-height:2.15;letter-spacing:.05em}
+.iv-sec h2+p{margin-top:1.8em}
+.iv-point strong{display:block;margin-bottom:2px;font-family:var(--gothic);font-size:15px;font-weight:500;letter-spacing:.08em;color:var(--accent)}
+.iv-photo{margin-top:80px}
+.iv-photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.iv-photo--wide{position:relative;left:50%;width:min(1000px,calc(100vw - 48px));transform:translateX(-50%)}
+.iv-photo--portrait{max-width:420px;margin-left:auto;margin-right:auto}
+.iv-photo--portrait img{aspect-ratio:4/5}
+.iv-others{margin-top:150px;padding:100px 24px 120px;background:#f3f3f0;text-align:center}
+.iv-others h2{font-family:var(--gothic);font-weight:500;font-size:clamp(20px,2vw,26px);letter-spacing:.08em}
+.iv-others ul{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:760px;margin:48px auto 0}
+.iv-others li a{display:block;height:100%;padding:30px 28px;background:#fff;text-align:left;transition:opacity .25s}
+.iv-others li a:hover{opacity:.7}
+.iv-others__name{display:block;font-size:13px;letter-spacing:.14em;color:var(--accent)}
+.iv-others__t{display:block;margin-top:10px;font-family:var(--mincho);font-size:16px;line-height:1.9;letter-spacing:.05em}
+.iv-back{display:inline-flex;align-items:center;justify-content:center;margin-top:64px;padding:18px 40px;border:1px solid var(--ink);font-family:var(--gothic);font-size:14px;letter-spacing:.14em;transition:background .25s,color .25s}
+.iv-back:hover{background:var(--ink);color:#fff}
+.iv-fade{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease-out),transform 1s var(--ease-out)}
+.iv-fade.is-in{opacity:1;transform:none}
+.iv-photo--wide.iv-fade{transform:translateX(-50%) translateY(18px)}
+.iv-photo--wide.iv-fade.is-in{transform:translateX(-50%)}
+@media (max-width:860px){
+  .iv-head{padding:64px 20px 32px}
+  .iv-head h1{margin-top:20px}
+  .iv-hero{padding:0}
+  .iv-hero img{aspect-ratio:4/3}
+  .iv-intro{margin-top:40px;padding:0 20px}
+  .iv-profile>div{grid-template-columns:96px 1fr}
+  .iv-body{padding:0 20px;margin-top:24px}
+  .iv-sec{margin-top:56px;padding-top:24px}
+  .iv-sec h2{gap:14px}
+  .iv-sec p{font-size:15px;line-height:2.05}
+  .iv-photo{margin-top:56px}
+  .iv-photo--wide{width:100vw}
+  .iv-photo--wide img{aspect-ratio:4/3}
+  .iv-others{margin-top:96px;padding:72px 20px 80px}
+  .iv-others ul{grid-template-columns:1fr;gap:16px}
+  .iv-back{width:100%;margin-top:48px}
+}
+/* 08：各カードからインタビューページへ */
+.craft__more{grid-column:1;display:inline-flex;align-items:center;gap:10px;margin-top:2px;font-family:var(--gothic);font-size:12px;letter-spacing:.14em;color:var(--ink);border-bottom:1px solid #b9b3a4;justify-self:start;padding-bottom:3px;transition:opacity .25s}
+.craft__more svg{width:11px;height:11px;flex:none}
+.craft__more:hover{opacity:.6}
+.craft .ph a{display:block}
+.iv-sec p,.iv-lead,.iv-profile,.iv-h2,.iv-head h1,.iv-sub{word-break:normal;line-break:strict;overflow-wrap:break-word}
+
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
