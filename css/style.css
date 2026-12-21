@@ -853,4 +853,10 @@ main .ph{--curtain:#fff}
 .sheet__link{background:#fff}
 .sheet__link:hover{background:var(--ink,#15181a);color:#fff}
 
+/* 準備シートのボタン：タブレットは全幅に広げず、中央に配置（スマホは全幅のまま） */
+@media (min-width:561px) and (max-width:860px){
+  .sheet{text-align:center}
+  .sheet__link{width:auto;min-width:340px;padding:16px 40px}
+}
+
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
