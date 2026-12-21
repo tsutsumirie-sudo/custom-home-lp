@@ -7,7 +7,7 @@ const $$ = (selector) => [...document.querySelectorAll(selector)];
 // ---------- FVスライド（4秒ごと。右から切り替わり、表示中はゆっくり拡大） ----------
 const slides = $$('.fv__slide');
 const dots = $$('.fv__dots button');
-const INTERVAL = 4000;
+const INTERVAL = 2200;
 let current = 0;
 let timer;
 
@@ -368,56 +368,51 @@ function start() {
   if (motion) setupReveal();
 }
 
-// ---------- 04：お客様の声を、自動でゆっくり流す ----------
+// ---------- 04：お客様の声を、止まらずにゆっくり流す ----------
 (function voiceSlider() {
   const box = document.querySelector('.voice-slider');
   const track = box && box.querySelector('.voice-slider__track');
   if (!track) return;
   const cards = Array.from(track.children);
-  const total = cards.length;
   const per = () => (window.innerWidth <= 560 ? 1 : window.innerWidth <= 860 ? 2 : window.innerWidth < 1100 ? 3 : 4);
-  let n = per();
-  let i = 0;
-  let timer = null;
-  const gap = () => parseFloat(getComputedStyle(track).columnGap) || 16;
+  const SPEED = 28; // 1秒あたりに進むpx
+  let x = 0;
+  let loopW = 0;
+  let paused = false;
+  let visible = false;
+  let last = 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const setup = () => {
-    n = per();
-    box.style.setProperty('--vn', n);
+    box.style.setProperty('--vn', per());
     track.querySelectorAll('[data-clone]').forEach((c) => c.remove());
-    cards.slice(0, n).forEach((c) => {
+    cards.slice(0, per()).forEach((c) => {
       const k = c.cloneNode(true);
       k.setAttribute('data-clone', '');
       k.setAttribute('aria-hidden', 'true');
       track.append(k);
     });
-    i = 0;
-    track.classList.add('is-jump');
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 16;
+    loopW = (cards[0].getBoundingClientRect().width + gap) * cards.length;
+    x = 0;
     track.style.transform = 'translateX(0)';
   };
-  const go = () => {
-    i += 1;
-    const step = cards[0].getBoundingClientRect().width + gap();
-    track.classList.remove('is-jump');
-    track.style.transform = `translateX(${-i * step}px)`;
-  };
-  track.addEventListener('transitionend', () => {
-    if (i >= total) {
-      i = 0;
-      track.classList.add('is-jump');
-      track.style.transform = 'translateX(0)';
+  const tick = (t) => {
+    const dt = last ? Math.min(t - last, 100) : 0;
+    last = t;
+    if (!reduce && !paused && visible && !document.hidden) {
+      x += (SPEED * dt) / 1000;
+      if (x >= loopW) x -= loopW;
+      track.style.transform = `translateX(${-x}px)`;
     }
-  });
-  const start = () => { if (!timer && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(go, 4200); };
-  const stop = () => { clearInterval(timer); timer = null; };
+    requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 }).observe(box);
+  box.addEventListener('mouseenter', () => { paused = true; });
+  box.addEventListener('mouseleave', () => { paused = false; });
   setup();
-  box.addEventListener('mouseenter', stop);
-  box.addEventListener('mouseleave', start);
-  box.addEventListener('focusin', stop);
-  box.addEventListener('focusout', start);
-  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
   let rw = window.innerWidth;
   window.addEventListener('resize', () => { if (window.innerWidth !== rw) { rw = window.innerWidth; setup(); } });
-  start();
+  requestAnimationFrame(tick);
 })();
 
 start();
