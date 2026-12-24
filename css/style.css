@@ -865,4 +865,35 @@ main .ph{--curtain:#fff}
 @media (max-width:860px){.dialogue__cap{padding:44px 20px 16px;font-size:13px;letter-spacing:.12em}}
 @media (max-width:560px){.dialogue__visual img{object-position:38% 0% !important}}
 
+/* 「受付 9:30〜18:00 ／ 火・水曜定休」を110%に */
+.tel span{font-size:13.2px}
+
+/* ===== フッター（pr-h.jp のフッター下段に合わせる：黒地・4拠点・メニュー・ポリシー） ===== */
+.site-footer{background:#000;color:#fff;font-family:var(--gothic);font-size:12px;line-height:1.9;letter-spacing:.04em;text-align:left;word-break:normal;overflow-wrap:anywhere}
+.site-footer a{color:#fff}
+.sf-address{display:flex;justify-content:space-between;gap:32px;max-width:1226px;margin:0 auto;padding:92px 24px 88px}
+.sf-col p{margin:0}
+.sf-ttl{font-size:14px;letter-spacing:.06em;margin-bottom:14px !important}
+.sf-col .u,.sf-col a[href^="http"]{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.sf-col .u{text-decoration:underline;text-underline-offset:3px}
+.sf-nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;border-top:1px solid #5b5b5b;border-bottom:1px solid #5b5b5b;padding:30px 24px}
+.sf-nav a{position:relative;padding:0 42px;font-size:16px;letter-spacing:.12em;line-height:1.6}
+.sf-nav a+a::before{content:"";position:absolute;left:0;top:50%;height:11px;margin-top:-5px;border-left:1px solid #fff}
+.sf-sub{display:flex;justify-content:center;flex-wrap:wrap;list-style:none;margin:0;padding:98px 24px 104px;font-size:11px;letter-spacing:.06em}
+.sf-sub li{position:relative;padding:0 40px}
+.sf-sub li::after{content:"";position:absolute;right:0;top:50%;height:9px;margin-top:-4px;border-left:1px solid #fff}
+@media (max-width:1000px){
+  .sf-address{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px;padding:64px 24px 56px}
+  .sf-nav a{padding:0 24px}
+}
+@media (max-width:560px){
+  .sf-address{grid-template-columns:1fr;gap:36px;padding:52px 24px 44px}
+  .sf-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:12px 24px}
+  .sf-nav a{padding:14px 0;font-size:14px;text-align:left}
+  .sf-nav a+a::before{display:none}
+  .sf-sub{display:grid;gap:14px;justify-content:start;padding:36px 24px 56px}
+  .sf-sub li{padding:0}
+  .sf-sub li::after{display:none}
+}
+
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
