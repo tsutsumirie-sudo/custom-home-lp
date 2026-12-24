@@ -994,3 +994,14 @@ main .ph{--curtain:#fff}
   .vcard p{font-size:15px}
   .land__text .lead{font-size:22px}
 }
+
+/* スマホ・タブレット：行頭に「。、」が来たり、行末に「が残らないよう、標準の禁則処理にする
+   （keep-all＋anywhere の組み合わせは、iPhoneのSafariで禁則が効かなくなることがあるため） */
+@media (max-width:860px){
+  main,.footer,.site-footer{word-break:normal;line-break:strict;overflow-wrap:break-word}
+  main p,main li,main dd,main h3,main h4,main q,main cite,main figcaption,main blockquote{text-wrap:wrap}
+  @supports (word-break:auto-phrase){
+    main,.footer,.site-footer{word-break:auto-phrase}
+  }
+}
+.nb{white-space:nowrap}
