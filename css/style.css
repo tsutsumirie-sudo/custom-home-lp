@@ -1029,3 +1029,29 @@ main .ph{--curtain:#fff}
     left:0;top:0;transform:none;width:40px;height:40px;border-radius:50%;border:0;background:#fff;
     font-size:14px;box-shadow:0 0 0 4px #fff,0 0 0 4.6px #cfcdc4;z-index:1}
 }
+
+/* タブレット版（561〜860px）：数字の3項目は横一列／07の丸と写真の並びはPC版と同じ */
+@media (min-width:561px) and (max-width:860px){
+  .figures{grid-template-columns:repeat(3,1fr);margin:48px 20px 0}
+  .figures li{padding:32px 12px 0}
+  .figures li+li{border-left:1px solid #50565a;border-top:0}
+  .figures__note{margin:32px 20px 0}
+
+  .timeline{gap:56px}
+  .story .timeline{margin-top:104px}
+  .timeline::before{display:block}
+  .timeline li{grid-template-columns:1fr 1fr;row-gap:0}
+  .timeline li::before{left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;border:0;background:#fff;font-size:22px;box-shadow:0 0 0 6px #fff,0 0 0 6.6px #cfcdc4;z-index:auto}
+  .timeline li:nth-child(even) .ph{order:2}
+  .timeline li:nth-child(even)>div{order:1;text-align:right}
+  .story .timeline li:nth-child(even)>div{text-align:left;padding-left:40px}
+  .timeline h3{font-size:28px}
+  .timeline li>div p{margin-top:14px}
+  .story .timeline li>div p.q{margin-top:18px;font-size:17px}
+}
+
+/* タブレット版 07：丸を80%に縮小、写真の縦幅を120%に */
+@media (min-width:561px) and (max-width:860px){
+  .timeline li::before{width:57.6px;height:57.6px;font-size:17.6px;box-shadow:0 0 0 4.8px #fff,0 0 0 5.3px #cfcdc4}
+  .timeline .ph img{aspect-ratio:4/3}
+}
