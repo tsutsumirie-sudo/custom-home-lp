@@ -1020,3 +1020,12 @@ main .ph{--curtain:#fff}
   .figures__num i{font-size:.42em}
   .figures li>p:last-child{font-size:12px;line-height:1.7;margin-top:6px}
 }
+
+/* スマホ版 07：数字をPC版と同じ丸に入れて左端に置き、点線でつなぐ（写真・文章は右にずらす） */
+@media (max-width:560px){
+  .timeline::before{display:block;left:20px;right:auto;top:0;bottom:0;width:1px}
+  .timeline li{padding-left:56px}
+  .timeline li::before{
+    left:0;top:0;transform:none;width:40px;height:40px;border-radius:50%;border:0;background:#fff;
+    font-size:14px;box-shadow:0 0 0 4px #fff,0 0 0 4.6px #cfcdc4;z-index:1}
+}
