@@ -982,3 +982,15 @@ main .ph{--curtain:#fff}
   /* スマホ：写真の縦幅を、下の「ここで、暮らしています。」と同じ260pxに */
   .vcard img{aspect-ratio:auto;height:260px}
 }
+
+/* お客様の声ギャラリー：写真の下の文章と「○○様邸 ↗」をセンター合わせ（共通） */
+.vcard p,.vcard cite{text-align:center}
+
+/* スマホ版：ボディコピーを少し大きく（15px→16px、お客様の声は14px→15px） */
+@media (max-width:560px){
+  .manifesto__text p,.idea h3+p,.land__text p,.prose p,.sheet__lead,.design__intro p,.continuity__inner p,.closing__lead,
+  .zig__text p,.case p,.hearing dd,.timeline li>div p,.craft>p,.features p,.favorite article p,
+  .quality__lead p,.quality__lead h3+p,.quality__text p,.figures li>p:last-child,.story-intro__text{font-size:16px}
+  .vcard p{font-size:15px}
+  .land__text .lead{font-size:22px}
+}
