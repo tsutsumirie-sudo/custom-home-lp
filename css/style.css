@@ -922,4 +922,14 @@ main .ph{--curtain:#fff}
   .dialogue .sec__num{top:calc(clamp(255px,35.7vw,527px) + 28px)}
 }
 
+/* 04：お客様の声の自動スクロール
+   スマホ＝左右いっぱい（余白なし）／タブレット＝画面幅の90%（左右に少し隙間）。PCは変更なし */
+@media (max-width:560px){
+  .voice-slider{min-width:100vw;margin-left:calc(50% - 50vw)}
+  .vcard p,.vcard cite{padding-left:20px;padding-right:20px}
+}
+@media (min-width:561px) and (max-width:860px){
+  .voice-slider{min-width:90vw;margin-left:calc(50% - 45vw)}
+}
+
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
