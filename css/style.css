@@ -950,3 +950,16 @@ main .ph{--curtain:#fff}
   /* 03：文章の塊の上下の空きを80% */
   .land__split{margin-top:25.6px;gap:32px}
 }
+
+/* スマホ版：見出し・文章まわりの空きを80%に（560px以下） */
+@media (max-width:560px){
+  /* 02：土地を読む／想いを聴く／長く、美しく の上下（20px → 16px） */
+  .philosophy .idea h3{margin-top:16px}
+  .philosophy .idea h3+p{margin-top:16px}
+  /* 03：数字「03」の下（48px → 38.4px） */
+  .land__inner{padding-top:80.4px}
+  /* 事例：敷地〜ひと言（写真の下 14→11.2px／見出しと文 12→9.6px／次の項目との間 44→35.2px） */
+  .case{gap:35.2px}
+  .case h3{margin-top:11.2px}
+  .case p{margin-top:9.6px}
+}
