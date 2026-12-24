@@ -938,5 +938,3 @@ main .ph{--curtain:#fff}
 /* FV左下：「注文住宅｜CUSTOM HOME」を削除。残る説明文は従来と同じ大きさのまま */
 .fv__label p{margin:0;font-size:14px;letter-spacing:.08em}
 @media (max-width:560px){.fv__label p{font-size:13px;letter-spacing:.04em}}
-
-.draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
