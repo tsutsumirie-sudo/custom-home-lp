@@ -905,8 +905,8 @@ main .ph{--curtain:#fff}
 @media (max-width:560px){
   .dialogue__visual.dialogue__quad{height:400px}
   .dialogue .sec__num{top:calc(400px + 28px)}
-  .dialogue__quad img[src*="quad2-study"]{order:3}
-  .dialogue__quad img[src*="quad2-kids"]{order:4}
+  .dialogue__quad img[src*="quad2-kids"]{order:3}
+  .dialogue__quad img[src*="quad2-study"]{order:4}
   .dialogue__quad img[src*="quad2-cat"]{object-position:50% 40% !important}
   .dialogue__quad img[src*="quad2-gather"]{object-position:50% 85% !important}
   .dialogue__quad img[src*="quad2-kids"]{object-position:50% 70% !important}
