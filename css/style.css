@@ -938,3 +938,15 @@ main .ph{--curtain:#fff}
 /* FV左下：「注文住宅｜CUSTOM HOME」を削除。残る説明文は従来と同じ大きさのまま */
 .fv__label p{margin:0;font-size:14px;letter-spacing:.08em}
 @media (max-width:560px){.fv__label p{font-size:13px;letter-spacing:.04em}}
+
+/* スマホ版の調整（560px以下） */
+@media (max-width:560px){
+  /* FV：コピーを110%、上の空きを右の空き（24px）に合わせる */
+  .fv__copy{font-size:33px;top:24px}
+  /* 02：「私たちの、三つの思想。」を1行に／コピーの上下の空きを80% */
+  .philosophy{padding-top:102.4px}
+  .philosophy .ttl{white-space:nowrap;font-size:min(26px,7vw)}
+  .philosophy .ideas{margin-top:22.4px;gap:44.8px}
+  /* 03：文章の塊の上下の空きを80% */
+  .land__split{margin-top:25.6px;gap:32px}
+}
