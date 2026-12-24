@@ -913,4 +913,13 @@ main .ph{--curtain:#fff}
   .dialogue__quad img[src*="quad2-study"]{object-position:50% 60% !important}
 }
 
+/* PC・タブレット：4分割の縦幅を85%に（スマホは変更なし） */
+@media (min-width:561px){
+  .dialogue__visual.dialogue__quad{height:clamp(255px,35.7vw,527px)}
+  .dialogue .sec__num{top:calc(clamp(255px,35.7vw,527px) + 56px)}
+}
+@media (min-width:561px) and (max-width:860px){
+  .dialogue .sec__num{top:calc(clamp(255px,35.7vw,527px) + 28px)}
+}
+
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
