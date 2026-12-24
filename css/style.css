@@ -969,3 +969,16 @@ main .ph{--curtain:#fff}
   .philosophy{padding-top:132.4px}
   .dialogue .container{padding-top:128px}
 }
+
+/* 04：お客様の声ギャラリー（自動で流れる＋指・ドラッグで手動でも動かせる／写真と名前から各インタビューへ） */
+.voice-slider{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.voice-slider::-webkit-scrollbar{display:none}
+.voice-slider.is-dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.vcard figure a{display:block;line-height:0;-webkit-touch-callout:none}
+.vcard cite a{color:inherit;text-decoration:none}
+.vcard cite a:hover,.vcard cite a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.vcard__arrow{display:inline-block;width:.95em;height:.95em;margin-left:.4em;vertical-align:-.08em}
+@media (max-width:560px){
+  /* スマホ：写真の縦幅を、下の「ここで、暮らしています。」と同じ260pxに */
+  .vcard img{aspect-ratio:auto;height:260px}
+}

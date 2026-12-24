@@ -297,7 +297,7 @@ $$('.roll-strip').forEach((strip) => {
   [...copy.children].forEach((item) => { item.tabIndex = -1; });
   strip.append(copy);
 
-  const SPEED = 36; // 1秒あたりのpx
+  const speed = () => (window.innerWidth <= 560 ? 44 : 36); // 1秒あたりのpx（スマホは少し速め）
   let position = 0;
   let last = 0;
   let holdUntil = 0;
@@ -353,7 +353,7 @@ $$('.roll-strip').forEach((strip) => {
     if (stopped) {
       position = strip.scrollLeft;
     } else {
-      position = wrap(position + SPEED * dt);
+      position = wrap(position + speed() * dt);
       strip.scrollLeft = position;
     }
     requestAnimationFrame(tick);
@@ -368,20 +368,26 @@ function start() {
   if (motion) setupReveal();
 }
 
-// ---------- 04：お客様の声を、止まらずにゆっくり流す ----------
+// ---------- 04：お客様の声を、止まらずにゆっくり流す（指・トラックパッド・ドラッグで手動でも動かせる） ----------
 (function voiceSlider() {
   const box = document.querySelector('.voice-slider');
   const track = box && box.querySelector('.voice-slider__track');
   if (!track) return;
   const cards = Array.from(track.children);
   const per = () => (window.innerWidth <= 560 ? 1 : window.innerWidth <= 860 ? 2 : window.innerWidth < 1100 ? 3 : 4);
-  const SPEED = 28; // 1秒あたりに進むpx
-  let x = 0;
+  // 1秒あたりに進むpx。スマホは下の「ここで、暮らしています。」と同じ速さ（少し速め）
+  const speed = () => (window.innerWidth <= 560 ? 44 : 28);
+  let position = 0;
   let loopW = 0;
-  let paused = false;
-  let visible = false;
   let last = 0;
+  let holdUntil = 0;
+  let hovering = false;
+  let visible = false;
+  let drag = null;
+  let dragged = false;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hold = (ms = 2500) => { holdUntil = Date.now() + ms; };
+  const wrap = (x) => (loopW ? ((x % loopW) + loopW) % loopW : x);
   const setup = () => {
     box.style.setProperty('--vn', per());
     track.querySelectorAll('[data-clone]').forEach((c) => c.remove());
@@ -389,26 +395,56 @@ function start() {
       const k = c.cloneNode(true);
       k.setAttribute('data-clone', '');
       k.setAttribute('aria-hidden', 'true');
+      k.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; });
       track.append(k);
     });
     const gap = parseFloat(getComputedStyle(track).columnGap) || 16;
     loopW = (cards[0].getBoundingClientRect().width + gap) * cards.length;
-    x = 0;
-    track.style.transform = 'translateX(0)';
+    position = 0;
+    box.scrollLeft = 0;
   };
-  const tick = (t) => {
-    const dt = last ? Math.min(t - last, 100) : 0;
-    last = t;
-    if (!reduce && !paused && visible && !document.hidden) {
-      x += (SPEED * dt) / 1000;
-      if (x >= loopW) x -= loopW;
-      track.style.transform = `translateX(${-x}px)`;
+
+  box.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') hovering = true; });
+  box.addEventListener('pointerleave', () => { hovering = false; });
+  box.addEventListener('touchstart', () => hold(4000), { passive: true });
+  box.addEventListener('touchmove', () => hold(4000), { passive: true });
+  box.addEventListener('wheel', () => hold(), { passive: true });
+  box.addEventListener('pointerdown', (event) => {
+    dragged = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag = { x: event.clientX, left: box.scrollLeft };
+  });
+  window.addEventListener('pointermove', (event) => {
+    if (!drag) return;
+    const dx = event.clientX - drag.x;
+    if (Math.abs(dx) > 5) { dragged = true; box.classList.add('is-dragging'); }
+    box.scrollLeft = wrap(drag.left - dx);
+  });
+  window.addEventListener('pointerup', () => { drag = null; box.classList.remove('is-dragging'); });
+  // ドラッグした直後は、リンクを開かない
+  box.addEventListener('click', (event) => {
+    if (dragged) { event.preventDefault(); event.stopPropagation(); dragged = false; }
+  }, true);
+  box.addEventListener('dragstart', (event) => event.preventDefault());
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 }).observe(box);
+  } else {
+    visible = true;
+  }
+  const tick = (now) => {
+    const dt = Math.min(now - last, 50) / 1000;
+    last = now;
+    const stopped = reduce || !visible || hovering || drag || document.hidden || Date.now() < holdUntil
+      || box.querySelector(':focus-visible');
+    if (stopped) {
+      position = box.scrollLeft;
+    } else {
+      position = wrap(position + speed() * dt);
+      box.scrollLeft = position;
     }
     requestAnimationFrame(tick);
   };
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 }).observe(box);
-  box.addEventListener('mouseenter', () => { paused = true; });
-  box.addEventListener('mouseleave', () => { paused = false; });
   setup();
   let rw = window.innerWidth;
   window.addEventListener('resize', () => { if (window.innerWidth !== rw) { rw = window.innerWidth; setup(); } });
