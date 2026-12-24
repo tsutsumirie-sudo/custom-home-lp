@@ -932,4 +932,7 @@ main .ph{--curtain:#fff}
   .voice-slider{min-width:90vw;margin-left:calc(50% - 45vw)}
 }
 
+/* FV：3行コピー（土地を読む。／暮らしを描く。／私だけの注文住宅。）折り返さず、少し小さめに */
+.fv__copy{white-space:nowrap;font-size:clamp(30px,4.4vw,68px)}
+
 .draft{position:fixed;left:12px;bottom:12px;z-index:40;padding:3px 12px;background:rgba(0,0,0,.72);color:#fff;font-size:11px;line-height:1.8;pointer-events:none}
