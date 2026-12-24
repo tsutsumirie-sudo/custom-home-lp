@@ -1007,3 +1007,16 @@ main .ph{--curtain:#fff}
 .nb{white-space:nowrap}
 /* お客様の声の文章：文節ごとにまとまりを作り、区切りのいいところで折り返す */
 .vcard p{text-wrap:balance}
+
+/* スマホ版：数字の3項目も、PC版と同じく横一列に並べる */
+@media (max-width:560px){
+  .figures{grid-template-columns:repeat(3,1fr);margin:40px 20px 0}
+  .figures li{padding:20px 4px 0;border-top:0}
+  .figures li+li{border-left:1px solid #50565a;border-top:0}
+  .figures small{display:block;font-size:8.5px;letter-spacing:.08em;line-height:1.5;min-height:3em}
+  .figures__num{font-size:30px;margin-top:10px;line-height:1.2}
+  .figures__num span{display:block;font-size:11px;letter-spacing:.04em;margin:0 0 4px;line-height:1.4}
+  .figures li:nth-child(3) .figures__num{padding-top:calc(11px * 1.4 + 4px)}
+  .figures__num i{font-size:.42em}
+  .figures li>p:last-child{font-size:12px;line-height:1.7;margin-top:6px}
+}
